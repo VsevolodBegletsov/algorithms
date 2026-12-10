@@ -1,4 +1,4 @@
-def check_errors(stack: Stack) -> None:
+def check_empty(stack: Stack) -> None:
     if len(stack) == 0:
         raise IndexError("Стек пуст")
 
@@ -13,12 +13,15 @@ class Stack:
         return bool(self.items)
 
     def push(self, item):
-        self.items.append(item)
+        if item:
+            self.items.append(item)
+        else:
+            raise TypeError("Передан пустой элемент")
 
     def pop(self):
-        check_errors(self)
+        check_empty(self)
         return self.items.pop()
 
     def peek(self):
-        check_errors(self)
+        check_empty(self)
         return self.items[-1]
