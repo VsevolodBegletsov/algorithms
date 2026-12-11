@@ -1,17 +1,20 @@
 def bubble_sort(arr: list) -> list:
+    """Bubble sort"""
     arr_copy = arr.copy()
-    for j in range(len(arr_copy)-1):
+    for j in range(len(arr_copy) - 1):
         for i in range(len(arr_copy) - j - 1):
-            if arr_copy[i+1]<arr_copy[i]:
-                arr_copy[i], arr_copy[i+1] = arr_copy[i+1], arr_copy[i]
+            if arr_copy[i + 1] < arr_copy[i]:
+                arr_copy[i], arr_copy[i + 1] = arr_copy[i + 1], arr_copy[i]
     return arr_copy
 
+
 def quick_sort(arr: list) -> list:
+    """Quick sort"""
     if len(arr) <= 1:
         return arr
 
     arr_copy = arr.copy()
-    pivot = arr_copy[(len(arr_copy))//2]
+    pivot = arr_copy[(len(arr_copy)) // 2]
 
     less = []
     equal = []
@@ -26,4 +29,3 @@ def quick_sort(arr: list) -> list:
             equal.append(i)
 
     return quick_sort(less) + equal + quick_sort(greater)
-

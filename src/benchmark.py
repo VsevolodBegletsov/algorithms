@@ -1,30 +1,43 @@
+import csv
+import time
+from collections.abc import Callable
 from math import log2
 
 import src.generators as gen
-import src.sort as sort
-import time
-import csv
+from src import sort
 
-def write_csv(filename, data) -> None:
-    with open(filename, 'a', newline='') as f:
+
+def write_csv(filename: str, data: list) -> None:
+    """Запись отчёта в csv-файл"""
+    with open(filename, "a", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(data)
 
-def benchmark(seed, func):
 
+def benchmark(seed: int, func: Callable[list, list]) -> None:
+    """Измерение времени сортировок"""
     try:
-        with open('results.csv', 'r', newline='') as f:
+        with open("results.csv", "r", newline="") as f:
             reader = csv.reader(f)
             counter = 0
-            for _ in reader:
-                counter += 1
+            for counter, _ in enumerate(reader, start=1):
+                pass
     except FileNotFoundError:
         counter = 0
 
     if counter == 0:
-        with open('results.csv', 'a', newline='') as f:
+        with open("results.csv", "a", newline="") as f:
             writer = csv.writer(f)
-            writer.writerow(["Алгоритм сортировки", "Seed", "Длина списка", "Экспериментальная длительность сортировки", "Экспериментальное отношение длительностей", "Ожидаемое отношение длительностей"])
+            writer.writerow(
+                [
+                    "Алгоритм сортировки",
+                    "Seed",
+                    "Длина списка",
+                    "Экспериментальная длительность сортировки",
+                    "Экспериментальное отношение длительностей",
+                    "Ожидаемое отношение длительностей",
+                ]
+            )
 
     sizes = [100, 500, 1000, 5000, 10000]
 
@@ -44,9 +57,9 @@ def benchmark(seed, func):
         mid = sum(times) / len(times)
 
         match func.__name__:
-            case 'quick_sort':
+            case "quick_sort":
                 waited_time = size * log2(size)
-            case 'bubble_sort':
+            case "bubble_sort":
                 waited_time = size**2
             case _:
                 waited_time = 0
@@ -57,7 +70,17 @@ def benchmark(seed, func):
         if not current_waited:
             current_waited = waited_time
 
-        write_csv('results.csv', [func.__name__, seed, size, mid, mid/current_time, waited_time/current_waited])
+        write_csv(
+            "results.csv",
+            [
+                func.__name__,
+                seed,
+                size,
+                mid,
+                mid / current_time,
+                waited_time / current_waited,
+            ],
+        )
+
 
 benchmark(67, sort.bubble_sort)
-
