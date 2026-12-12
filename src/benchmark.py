@@ -2,9 +2,9 @@ import csv
 import time
 from collections.abc import Callable
 from math import log2
+from pathlib import Path
 
 import src.generators as gen
-from src import sort
 
 
 def write_csv(filename: str, data: list) -> None:
@@ -23,6 +23,7 @@ def benchmark(seed: int, func: Callable[list, list]) -> None:
             for counter, _ in enumerate(reader, start=1):
                 pass
     except FileNotFoundError:
+        Path("results.csv").touch()
         counter = 0
 
     if counter == 0:
@@ -45,7 +46,7 @@ def benchmark(seed: int, func: Callable[list, list]) -> None:
     current_waited = 0
 
     for size in sizes:
-        arr = gen.generate_unique(size, seed)
+        arr = gen.generate_random(size, seed)
         times = []
         for i in range(5):
             test_arr = arr.copy()
@@ -81,6 +82,3 @@ def benchmark(seed: int, func: Callable[list, list]) -> None:
                 waited_time / current_waited,
             ],
         )
-
-
-benchmark(67, sort.bubble_sort)

@@ -18,10 +18,7 @@ class Stack:
 
     def push(self: Stack, item: Any) -> None:
         """Добавление элемента в стек"""
-        if item:
-            self.items.append(item)
-        else:
-            raise TypeError("Передан пустой элемент")
+        self.items.append(item)
 
     def pop(self: Stack) -> Any:
         """Удаление элемента из стека"""
